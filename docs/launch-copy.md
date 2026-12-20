@@ -1,5 +1,7 @@
 # SecureInjections launch copy baseline
 
+> The agent-security material below concerns the earlier project track. See [document review](../README.md) for the private prototype.
+
 This is reusable product copy for a future website or native-product README. It describes the
 current product and is not a public release authorization.
 

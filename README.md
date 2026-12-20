@@ -1,154 +1,45 @@
 # SecureInjections
 
-**A local runtime security boundary for supported AI coding-agent actions.**
+**English** · [Dansk](README.da.md) — [Evidence](docs/evaluation.md) · [Collaboration](docs/research-and-collaboration.md)
 
-SecureInjections adds an independent decision point between supported AI clients and two protected
-workspace file operations. It runs on the user's Mac and applies `ALLOW`, `REVIEW`, or `BLOCK`
-before an operation routed through its boundary continues.
+## Review Danish documents before sharing them with AI
 
-> **Beta / pre-release:** The native macOS product is currently version `0.1.0`. A Developer ID
-> signed, Apple-notarized, Gatekeeper-accepted DMG distribution path exists, but this repository
-> does not announce a public download, beta enrollment, or stable release.
+SecureInjections helps staff spot personal information they might otherwise send to an external AI service. Our private Mac prototype flags possible names in Danish PDFs, including scans. Staff can check the original page on their own device without uploading the file for analysis.
 
-## What it protects today
+**In development · Synthetic documents only · No public download**
 
-The current protected MCP surface is exactly:
+In a test of fictional PDFs, the exact name appeared in the primary findings on **161 of 179 target pages**. The other 18 show why staff still need to read the document. [See the results and limits](docs/evaluation.md).
 
-- `read_workspace_file`
-- `write_workspace_file`
+This repository publishes product documentation and research results. The [public Community code](docs/community-security-research.md) covers earlier AI-agent security work. Cloning it does not install the document reviewer.
 
-`ALLOW` lets an eligible operation proceed. `REVIEW` pauses the exact action for a decision in the
-SecureInjections app. **Approve Once** is narrow, session-bound, and single-use. `BLOCK` stops the
-operation and cannot be overridden through the AI client.
+## What can slip through?
 
-SecureInjections controls these operations at runtime through its Gateway. It does not treat model
-instructions, MCP metadata, client configuration, or routing preferences as authority.
+Imagine a municipal caseworker preparing a draft reply with AI. The case summary contains no names, but a scanned attachment still identifies a citizen. In a hospital letter, the same surname might belong to the patient or the clinician. Danish characters such as Æ, Ø and Å can be hard to read on a poor scan. The spelling, the person's role and where the name appears all matter.
 
-## Supported clients
+Denmark's Data Protection Authority has [described incidents involving staff use of public AI services](https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/skaerpet-fokus-paa-utilsigtet-brug-af-personoplysninger-i-ai) and [recommended workplace guidelines](https://www.datatilsynet.dk/regler-og-vejledning/behandlingssikkerhed/ugens-sikkerhedstip/2024/mar/forhold-dig-til-ai-vaerktoejer). These sources provide context only. No endorsement is implied.
 
-The native beta supports local MCP integration with:
+## What the reviewer sees
 
-- Cursor
-- Claude Code
-- Codex CLI
-- Codex Desktop's local task/workspace surface
-
-Codex Desktop and Codex CLI share one local Codex MCP registration. Codex Desktop support does not
-include ordinary hosted ChatGPT chats, ChatGPT web, or Business/Work MCP configuration. Tool
-selection remains model-driven where a client has no deterministic routing control, and support
-does not imply compatibility with every client version or feature.
-
-## How it works
-
-1. **Choose a workspace.** The native host retains the macOS authorization for that workspace.
-2. **Connect a supported client.** SecureInjections registers a bundled local stdio bridge; no
-   workspace authority or runtime bearer token is stored in client configuration.
-3. **Use the client normally.** Supported routed reads and writes pass through the authenticated
-   local Gateway and receive an ALLOW, REVIEW, or BLOCK decision.
-
-```text
-Supported AI client
-  → bundled stdio bridge
-  → private same-user broker
-  → authenticated loopback MCP Gateway
-  → host-held workspace authorization
-  → Guard and bounded file implementation
+```mermaid
+flowchart TD
+  subgraph Device["On the user's Mac"]
+    A["Select PDFs"] --> B["See possible names and unread pages"]
+    B --> C["Check each page against the original"]
+  end
 ```
 
-Processing and REVIEW handling occur locally. SecureInjections has no product telemetry or
-SecureInjections-operated cloud service in the current native runtime. Third-party AI clients may
-send data to their own providers under their own settings and policies; see [PRIVACY.md](PRIVACY.md).
+This conceptual diagram ends at human review. Staff decide separately whether to edit, withhold or share a document under their organization's rules. The prototype cannot redact files, send them or block uploads in other applications.
 
-## Install and onboarding
+| Question | Current evidence |
+| --- | --- |
+| Which files can I review? | [PDFs with text, scans and mixed pages](docs/document-support.md). Coverage varies. |
+| What about healthcare messages? | A separate [MedCom experiment](docs/evaluation.md) correctly attributed 60/60 eligible patient-name warnings but missed 15/24 damaged fields in attachments. |
+| What stays on the device? | [Local analysis](docs/local-review.md) uses temporary storage. A later upload is a separate decision. |
 
-For an authorized beta build:
+## Work with us
 
-1. Open the SecureInjections DMG.
-2. Drag SecureInjections to Applications and open it normally.
-3. Choose the workspace to protect and start the MCP Gateway.
-4. Set up each detected supported client you use.
-5. Return to the AI client and ask for ordinary workspace file work. SecureInjections appears when
-   REVIEW is required.
+We welcome public authorities, healthcare teams, researchers and businesses interested in evaluating Danish document workflows. [Propose a collaboration](docs/research-and-collaboration.md) using a general description only. **Never post personal or confidential data.**
 
-The native macOS beta is not currently distributed publicly from this repository.
-Installation guidance will accompany authorized beta builds.
+[Development priorities](docs/roadmap.md) · [Community research and setup](docs/community-security-research.md) · [Report a vulnerability privately](SECURITY.md)
 
-## Current limitations
-
-SecureInjections protects only operations routed through its two supported workspace tools.
-Supported clients currently retain native readers, editors, patch tools, shell commands, or
-terminal capabilities that can bypass this boundary.
-
-SecureInjections is therefore **not**:
-
-- whole-Mac protection or system-wide interception;
-- guaranteed prevention of every prompt injection;
-- enforced confinement of native client filesystem or shell access;
-- universal MCP compatibility; or
-- current protection for network/egress, browser, GitHub, email, or arbitrary third-party tools.
-
-Filesystem enforcement using macOS Endpoint Security is being researched, and the required Apple
-entitlement request is pending review. It is not included in the current product and will not be
-claimed until both entitlement approval and technical feasibility are proven.
-
-Read the complete [security boundary and limitations](SECURITY.md).
-
-## Distribution trust
-
-The customer distribution path produces a Developer ID signed, Apple-notarized, and
-Gatekeeper-accepted application and DMG. Notarization means Apple's automated notary service
-accepted the submitted signed artifact. It is not Apple App Review, an endorsement, or a security
-certification.
-
-No customer DMG, GitHub Release, or public download is published by this README.
-
-## Roadmap direction
-
-Future capability work is expected to proceed in this order, subject to feasibility:
-
-1. Filesystem enforcement for supported clients
-2. Shell/process capability protection
-3. Network and egress controls
-4. Broader MCP capability protection
-
-No delivery dates are promised, and roadmap items are not current features.
-
-## Repository tracks and versions
-
-SecureInjections currently has two distinct product tracks:
-
-- **Native macOS product:** version `0.1.0`, currently under private development as a beta /
-  pre-release product. Its proprietary implementation is not included in this public repository.
-- **Community package candidate:** Python package version `0.6.0rc1`, sourced from
-  [`pyproject.toml`](pyproject.toml), retained as a separate technical candidate and evaluation
-  track.
-
-Version numbers are not interchangeable. Neither version implies that a GitHub Release or public
-package has been published.
-
-The Community track includes the deterministic Guard, capability-separated Gateway, loopback
-Guard Proxy, manual inspection, local Ollama evaluation path, and supporting security research.
-Its detailed validation and setup material remains under [`docs/`](docs/).
-
-## Development
-
-This public repository contains the Community Python implementation, security research, and
-supporting validation material. Start with [docs/validation.md](docs/validation.md).
-
-Do not use real credentials, customer prompts, or private workspace contents in bug reports or
-fixtures.
-
-## Privacy and security
-
-- [Native product privacy baseline](PRIVACY.md)
-- [Security policy, boundary, and limitations](SECURITY.md)
-- [Threat model](docs/threat-model.md)
-
-Report vulnerabilities using the private security-advisory process described in
-[SECURITY.md](SECURITY.md), not a public issue.
-
-## License scope
-
-The prepared Community release boundary is under Apache-2.0; see [LICENSE](LICENSE) and
-[NOTICE](NOTICE). The notice defines the scoped Community grant. It does not automatically extend
-that grant to private Pro-only or excluded research source.
+The document reviewer is proprietary. The existing Apache-2.0 grant covers the Community materials identified in [NOTICE](NOTICE) and [LICENSE](LICENSE). It does not cover the commercial product.

@@ -1,5 +1,7 @@
 # SecureInjections privacy
 
+> The agent-security material below concerns the earlier project track. See [document review](docs/local-review.md) for the private prototype.
+
 This document describes the current SecureInjections native macOS application. It is a product
 privacy baseline, not a final lawyer-reviewed privacy policy.
 

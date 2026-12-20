@@ -1,5 +1,7 @@
 # Security policy
 
+> The agent-security material below concerns the earlier project track. See [document review](docs/local-review.md) for the private prototype.
+
 ## Native macOS product security boundary
 
 SecureInjections is a local runtime security boundary for supported AI-agent actions. Its current
