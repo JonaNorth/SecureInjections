@@ -60,14 +60,14 @@ Forestil dig en epikrise, hvor en patient, en pårørende og en behandler har sa
 
 Vi undersøger dansk sundhedsfaglig terminologi, strukturerede MedCom-meddelelser og de breve, blanketter og skannede bilag, der indgår i offentlig sagsbehandling. Vi har særligt fokus på sundhedsvæsenet og den kommunale forvaltning.
 
-| Muligt anvendelsesområde | Eksempler på dokumenter |
+| Område | Mulige dokumenter |
 | --- | --- |
-| Sundhedsvæsen | Henvisninger, patientbreve og epikriser |
-| Kommuner | Borgerhenvendelser og sagsakter |
+| Sundhed | Henvisninger, patientbreve og epikriser |
+| Kommuner | Breve fra borgere og sagsakter |
 | Jura | Kontrakter og bilag til retssager |
 | Finans | Kundebreve og kontoudtog |
-| Personale | Ansøgninger og ansættelsesaftaler |
-| Uddannelse | Elevkorrespondance og afgørelser om støtte |
+| Personale | Ansøgninger og kontrakter |
+| Uddannelse | Breve til elever og afgørelser om støtte |
 
 Eksemplerne er forslag til fremtidig afprøvning. De beskriver ikke løsninger i drift.
 
