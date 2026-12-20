@@ -24,7 +24,7 @@ These measurements come from an experimental offline run without the application
 | 384 pages | 144.54 s | 507.00 MiB |
 | 240 pages | 143.83 s | 491.13 MiB |
 
-Each order ran once. Repeating the pages does not enlarge the sample. The results describe a prepared test environment, without a guarantee about startup, other hardware, scan quality or interactive performance.
+Each order ran once. Dividing 624 pages by each elapsed time gives approximately 4.3 pages per second in both runs. The 161 exact matches out of 179 target pages correspond to 89.9%. Repeating the pages does not enlarge the sample. The results describe a prepared test environment, without a guarantee about startup, other hardware, scan quality or interactive performance.
 
 ## MedCom CareCommunication · 13 December 2026
 
@@ -39,3 +39,9 @@ These are separate questions. Even when the patient was identified correctly in 
 ## What remains unknown
 
 Performance on real municipal and clinical documents, other languages and unfamiliar layouts remains unmeasured here. A useful [independent evaluation](research-and-collaboration.md) would report missed information, unnecessary warnings and reviewer workload separately.
+
+## Earlier identifier tests
+
+Separate internal tests in December 2026 examined fictional contact information in structured records and text. The experimental version flagged examples of postal addresses, email addresses and telephone numbers associated with people. Other offline checks covered a synthetic CPR example, a test payment card and a synthetic Danish IBAN.
+
+These were targeted development checks in earlier software. They establish that the specific examples were exercised, without measuring general detection rates, the accuracy of the current PDF reviewer or the ability to prevent uploads in other applications.
